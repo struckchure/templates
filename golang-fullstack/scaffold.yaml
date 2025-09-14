@@ -1,11 +1,11 @@
 # yaml-language-server: $schema=https://hay-kot.github.io/scaffold/schema.json
 
 questions:
-  - name: module_name
+  - name: "module_name"
     validate:
       required: true
     prompt:
-      message: "Description of the project"
+      message: "Go Module Name"
 
 messages:
   pre: |
