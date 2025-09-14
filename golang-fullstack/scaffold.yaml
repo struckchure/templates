@@ -10,15 +10,29 @@ questions:
 messages:
   pre: |
     # Pre Message
-    This is a pre message that will be shown to the user before the scaffold is generated.
-    Template variables are _NOT_ available in this message.
+
+    Fullstack / Go + Templ + HTMX + Alpine.js + Tailwind
 
   post: |
     # Post Message
-    This is a post message that will be shown to the user after the scaffold is generated.
-    You can use variables just as you would in your templates.
 
-    {{ .ProjectKebab }}
+    Get started
+    $ cd {{ .ProjectKebab }}
+
+    Update dependencies
+    $ go mod tidy
+
+    Start server
+    $ task dev
 
 skip:
   - "**/*_templ.go"
+  - "**/*.templ"
+
+delimiters:
+  - glob: "**/*_templ.go"
+    left: "[["
+    right: "]]"
+  - glob: "**/*.templ"
+    left: "[["
+    right: "]]"
