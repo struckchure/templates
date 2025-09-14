@@ -6,12 +6,53 @@ import "github.com/struckchure/golang-fullstack/components/ui/button"
 import "github.com/struckchure/golang-fullstack/pages"
 import "github.com/struckchure/golang-fullstack/components"
 
+var stack = []struct {
+	Name  string
+	Image string
+	Link  string
+}{
+	{
+		Name:  "Golang",
+		Image: "https://go.dev/images/go-logo-white.svg",
+		Link:  "https://go.dev",
+	},
+	{
+		Name:  "Templ",
+		Image: "https://templ.guide/img/logo.svg",
+		Link:  "https://templ.guide",
+	},
+	{
+		Name:  "HTMX",
+		Image: "https://upload.vectorlogo.zone/logos/htmx/images/ec8cd814-59eb-4c7d-a97d-e056e6e100ea.svg",
+		Link:  "https://htmx.org",
+	},
+	{
+		Name:  "Alpine.js",
+		Image: "https://alpinejs.dev/alpine_long.svg",
+		Link:  "https://alpinejs.dev",
+	},
+	{
+		Name:  "Tailwind",
+		Image: "https://tailwindcss.com/_next/static/media/tailwindcss-logotype-white.830c8e49.svg",
+		Link:  "https://tailwindcss.com",
+	},
+}
+
 templ page(todos []pages.Todo) {
 	@root.Root() {
 		@app.App() {
 			<section class="grid place-content-center place-items-center h-full text-white gap-4" x-data="{ count: 0 }">
-				<h4 class="text-2xl font-bold">FullStack Template</h4>
-				<p class="bg-gradient-to-tr from-blue-200  to-green-500 bg-clip-text text-transparent font-semibold text-4xl">Go + Templ + HTMX + Alpine.js + Tailwind</p>
+				<h4 class="bg-gradient-to-tr from-blue-200  to-green-500 bg-clip-text text-transparent font-bold text-4xl">FullStack Template</h4>
+				<div class="flex items-center gap-6">
+					for idx, _stack := range stack {
+						<a href={ _stack.Link } target="_parent">
+							<img src={ _stack.Image } alt={ _stack.Name } class="w-28 h-auto"/>
+						</a>
+						if (idx + 1) < len(stack) {
+							<span class="text-2xl font-bold">+</span>
+						}
+					}
+				</div>
 				@button.Button(button.Props{
 					Class: "border",
 					Attributes: templ.Attributes{

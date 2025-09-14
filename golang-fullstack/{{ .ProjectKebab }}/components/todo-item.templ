@@ -12,7 +12,7 @@ import (
 )
 
 templ TodoItem(todo pages.Todo) {
-	<form action={ fmt.Sprintf("/todo/%d", todo.Id) } method="post" class="border rounded group hover:cursor-pointer hover:border-amber-400 w-[400px]">
+	<form action={ fmt.Sprintf("/todo/%d", todo.Id) } method="post" class="duration-150 transition-all border rounded group hover:cursor-pointer hover:shadow-[4px_9px_200px_31px_rgba(177,_162,_152,_0.36)] hover:border-amber-400 w-[400px]">
 		<button type="submit" class="flex items-center justify-between size-full">
 			@label.Label(label.Props{
 				For:   strconv.Itoa(todo.Id),
