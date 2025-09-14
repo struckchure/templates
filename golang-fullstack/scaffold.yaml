@@ -9,13 +9,11 @@ questions:
 
 messages:
   pre: |
-    # Pre Message
+    # Golang Fullstack
 
-    Fullstack / Go + Templ + HTMX + Alpine.js + Tailwind
+    Fullstack Application using Go + Templ + HTMX + Alpine.js + Tailwind.
 
   post: |
-    # Post Message
-
     Get started
     $ cd {{ .ProjectKebab }}
 
