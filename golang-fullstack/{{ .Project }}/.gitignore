@@ -1,0 +1,6 @@
+.task
+tmp
+
+.DS_Store
+
+.env

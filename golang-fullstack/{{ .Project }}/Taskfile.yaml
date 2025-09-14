@@ -1,0 +1,15 @@
+version: 3
+
+interval: 1ms
+
+tasks:
+  tailwind:
+    cmd: tailwindcss --watch -i ./assets/css/input.css -o ./assets/css/output.css
+
+  server:
+    cmd: templ generate --watch --cmd="go run ."
+
+  dev:
+    dotenv:
+      - .env
+    cmd: task server tailwind -p

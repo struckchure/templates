@@ -1,0 +1,31 @@
+package index
+
+import "github.com/struckchure/golang-fullstack/layouts/root"
+import "github.com/struckchure/golang-fullstack/layouts/app"
+import "github.com/struckchure/golang-fullstack/components/ui/button"
+import "github.com/struckchure/golang-fullstack/pages"
+import "github.com/struckchure/golang-fullstack/components"
+
+templ page(todos []pages.Todo) {
+	@root.Root() {
+		@app.App() {
+			<section class="grid place-content-center place-items-center h-full text-white gap-4" x-data="{ count: 0 }">
+				<h4 class="text-2xl font-bold">FullStack Template</h4>
+				<p class="bg-gradient-to-tr from-blue-200  to-green-500 bg-clip-text text-transparent font-semibold text-4xl">Go + Templ + HTMX + Alpine.js + Tailwind</p>
+				@button.Button(button.Props{
+					Class: "border",
+					Attributes: templ.Attributes{
+						"@click": "count++",
+						"x-text": "'Count ' + count",
+					},
+				})
+				@button.Button(button.Props{Variant: button.VariantLink, Href: "/todo", Class: "text-white"}) {
+					Add Todos
+				}
+				for _, todo := range todos {
+					@components.TodoItem(todo)
+				}
+			</section>
+		}
+	}
+}

@@ -1,0 +1,35 @@
+package components
+
+import (
+	"fmt"
+	"strconv"
+
+	"github.com/samber/lo"
+
+	"github.com/struckchure/golang-fullstack/components/ui/checkbox"
+	"github.com/struckchure/golang-fullstack/components/ui/label"
+	"github.com/struckchure/golang-fullstack/pages"
+)
+
+templ TodoItem(todo pages.Todo) {
+	<form action={ fmt.Sprintf("/todo/%d", todo.Id) } method="post" class="border rounded group hover:cursor-pointer hover:border-amber-400 w-[400px]">
+		<button type="submit" class="flex items-center justify-between size-full">
+			@label.Label(label.Props{
+				For:   strconv.Itoa(todo.Id),
+				Class: "w-full h-full text-left group-hover:cursor-pointer aria-selected:line-through p-4",
+				Attributes: templ.Attributes{
+					"aria-selected": lo.Ternary(todo.Completed, "true", "false"),
+				},
+			}) {
+				{ todo.Title }
+			}
+			@checkbox.Checkbox(checkbox.Props{
+				ID:      strconv.Itoa(todo.Id),
+				Name:    "completed",
+				Checked: todo.Completed,
+				Value:   strconv.Itoa(todo.Id),
+				Class:   "group-hover:!border-amber-400 !border-white mr-4",
+			})
+		</button>
+	</form>
+}

@@ -1,0 +1,42 @@
+package root
+
+import (
+	"fmt"
+	"github.com/samber/lo"
+	"time"
+
+	"github.com/struckchure/golang-fullstack/components/ui/toast"
+	"github.com/struckchure/golang-fullstack/internals"
+)
+
+templ Root() {
+	{{
+		_messages, okMessage := (ctx.Value(internals.MessageContextKey).([]interface{}))
+		messages := lo.Map(_messages, func(item any, _ int) internals.Message { return item.(internals.Message) })
+	}}
+	<!DOCTYPE html>
+	<html lang="en">
+		<head>
+			<meta charset="UTF-8"/>
+			<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+			<title>Golang + Templ + Tailwind + HTMX + Alpine.js</title>
+			<link rel="stylesheet" href={ fmt.Sprintf("/assets/css/output.css?id=%s", time.Now()) }/>
+		</head>
+		<body hx-boost="true">
+			if okMessage {
+				for _, message := range messages {
+					@toast.Toast(toast.Props{
+						Title:       message.Body,
+						Variant:     message.Type,
+						Position:    toast.PositionTopRight,
+						Dismissible: true,
+					})
+				}
+			}
+			{ children... }
+			<script src="/assets/js/alpine.js"></script>
+			<script src="/assets/js/htmx.js"></script>
+			@toast.Script()
+		</body>
+	</html>
+}

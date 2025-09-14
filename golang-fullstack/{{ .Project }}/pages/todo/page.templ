@@ -1,0 +1,37 @@
+package todo
+
+import "github.com/struckchure/golang-fullstack/layouts/root"
+import "github.com/struckchure/golang-fullstack/layouts/app"
+import "github.com/struckchure/golang-fullstack/components/ui/form"
+import "github.com/struckchure/golang-fullstack/components/ui/input"
+import "github.com/struckchure/golang-fullstack/components/ui/button"
+import "github.com/struckchure/golang-fullstack/components/ui/icon"
+
+templ page() {
+	@root.Root() {
+		@app.App() {
+			<section class="grid place-content-center place-items-center h-full text-white gap-4">
+				@button.Button(button.Props{Href: "/", Variant: button.VariantLink, Class: "text-white"}) {
+					@icon.ArrowLeft()
+					<span>Go Back</span>
+				}
+				<form action="/todo" method="post" class="space-y-6">
+					@form.Item() {
+						@form.Label(form.LabelProps{
+							For: "title",
+						}) {
+							Title
+						}
+						@input.Input(input.Props{
+							ID:   "title",
+							Name: "title",
+						})
+					}
+					@button.Button(button.Props{Class: "border w-full", Type: button.TypeSubmit}) {
+						Submit
+					}
+				</form>
+			</section>
+		}
+	}
+}
