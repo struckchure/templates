@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=https://hay-kot.github.io/scaffold/schema.json
+
+questions:
+  - name: module_name
+    validate:
+      required: true
+    prompt:
+      message: "Description of the project"
+
+messages:
+  pre: |
+    # Pre Message
+    This is a pre message that will be shown to the user before the scaffold is generated.
+    Template variables are _NOT_ available in this message.
+
+  post: |
+    # Post Message
+    This is a post message that will be shown to the user after the scaffold is generated.
+    You can use variables just as you would in your templates.
+
+    {{ .ProjectKebab }}
+
+skip:
+  - "**/*_templ.go"
