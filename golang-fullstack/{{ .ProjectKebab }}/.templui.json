@@ -1,7 +1,7 @@
 {
   "componentsDir": "components/ui",
   "utilsDir": "utils",
-  "moduleName": "github.com/struckchure/golang-fullstack",
+  "moduleName": "{{ .Scaffold.gomod }}",
   "jsDir": "assets/js",
   "jsPublicPath": "/assets/js"
 }

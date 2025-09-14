@@ -1,4 +1,4 @@
-module github.com/struckchure/golang-fullstack
+module {{ .Scaffold.gomod }}
 
 go 1.24.1
 

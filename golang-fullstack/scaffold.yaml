@@ -1,11 +1,15 @@
 # yaml-language-server: $schema=https://hay-kot.github.io/scaffold/schema.json
 
 questions:
-  - name: "module_name"
+  - name: "gomod"
     validate:
       required: true
     prompt:
       message: "Go Module Name"
+
+rewrites:
+  - from: .env.sample
+    to: .env
 
 messages:
   pre: |
@@ -15,22 +19,20 @@ messages:
 
   post: |
     Get started
+
+    ```sh
     $ cd {{ .ProjectKebab }}
-
-    Update dependencies
     $ go mod tidy
-
-    Start server
     $ task dev
+    ```
 
 skip:
-  - "**/*_templ.go"
-  - "**/*.templ"
+  - "tmp/*"
 
 delimiters:
-  - glob: "**/*_templ.go"
+  - glob: "**/*.templ"
     left: "[["
     right: "]]"
-  - glob: "**/*.templ"
+  - glob: "**/*.js"
     left: "[["
     right: "]]"

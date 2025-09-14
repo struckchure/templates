@@ -10,9 +10,9 @@ import (
 	"github.com/labstack/echo/v4"
 	"github.com/labstack/echo/v4/middleware"
 
-	"github.com/struckchure/golang-fullstack/pages"
-	"github.com/struckchure/golang-fullstack/pages/index"
-	"github.com/struckchure/golang-fullstack/pages/todo"
+	"{{ .Scaffold.gomod }}/pages"
+	"{{ .Scaffold.gomod }}/pages/index"
+	"{{ .Scaffold.gomod }}/pages/todo"
 )
 
 func main() {

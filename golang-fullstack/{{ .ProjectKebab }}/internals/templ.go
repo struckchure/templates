@@ -6,7 +6,7 @@ import (
 
 	"github.com/a-h/templ"
 	"github.com/labstack/echo/v4"
-	"github.com/struckchure/golang-fullstack/components/ui/toast"
+	"{{ .Scaffold.gomod }}/components/ui/toast"
 )
 
 type ContextKey string

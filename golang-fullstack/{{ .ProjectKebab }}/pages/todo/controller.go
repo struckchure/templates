@@ -4,9 +4,9 @@ import (
 	"net/http"
 
 	"github.com/labstack/echo/v4"
-	"github.com/struckchure/golang-fullstack/components/ui/toast"
-	"github.com/struckchure/golang-fullstack/internals"
-	"github.com/struckchure/golang-fullstack/pages"
+	"{{ .Scaffold.gomod }}/components/ui/toast"
+	"{{ .Scaffold.gomod }}/internals"
+	"{{ .Scaffold.gomod }}/pages"
 )
 
 type Controller struct {
